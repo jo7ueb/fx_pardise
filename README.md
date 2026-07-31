@@ -4,7 +4,7 @@ Cloudflare Workers上で動作する、JPY口座向けFX・貴金属CFDロット
 
 ## 対応銘柄
 
-対応銘柄は、優先順の `USDJPY`、`EURUSD`、`EURJPY`、`GBPJPY` を先頭に、`AUDJPY`、`AUDNZD`、`AUDUSD`、`CADJPY`、`CHFJPY`、`EURCHF`、`EURGBP`、`GBPCHF`、`NZDJPY`、`USDCAD`、`USDCHF`、`USDMXN`、`XAUUSD`、`XPTUSD`、`XPDUSD`です。
+対応銘柄は、優先順の `USDJPY`、`EURUSD`、`EURJPY`、`GBPJPY` を先頭に、`AUDJPY`、`AUDNZD`、`AUDUSD`、`CADJPY`、`CHFJPY`、`EURCHF`、`EURGBP`、`GBPCHF`、`NZDJPY`、`USDCAD`、`USDCHF`、`USDMXN`、`XAUUSD`、`XAGUSD`、`XPTUSD`、`XPDUSD`です。
 貴金属の初期値はXMTrading Standard口座を基準にしています。実際の取引前にMT5の「仕様」で契約サイズと桁数を確認してください。
 XPTUSD（MT5: PLAT）とXPDUSD（MT5: PALL）は、XM基準の契約サイズ10 oz、pipSize 0.1で登録しています。
 

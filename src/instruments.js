@@ -33,6 +33,7 @@ export const INSTRUMENTS = Object.freeze({
   USDCHF: fx("USDCHF", "CHF", "CHFJPY"),
   USDMXN: fx("USDMXN", "MXN", "MXNJPY"),
   XAUUSD: metal("XAUUSD", "GOLD", 0.1, 100),
+  XAGUSD: metal("XAGUSD", "SILVER", 0.01, 5000),
   XPTUSD: metal("XPTUSD", "PLAT", 0.1, 10),
   XPDUSD: metal("XPDUSD", "PALL", 0.1, 10),
 });
