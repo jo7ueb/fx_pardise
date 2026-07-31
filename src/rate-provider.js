@@ -1,5 +1,7 @@
 const API_BASE = "https://api.twelvedata.com/price";
-const ALLOWED_SYMBOLS = new Set(["USDJPY"]);
+import { RATE_SYMBOLS } from "./instruments.js";
+
+const ALLOWED_SYMBOLS = new Set(RATE_SYMBOLS);
 const CACHE_SECONDS = 60;
 
 function json(data, status, extraHeaders = {}) {

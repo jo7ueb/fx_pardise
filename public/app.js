@@ -42,13 +42,13 @@ form.addEventListener("submit", async (event) => {
   result.innerHTML = '<p class="status">レートを取得して計算中…</p>';
   let quoteToJpyRate = 1;
   let rateInfo = "JPY決済のため換算なし";
-  if (item.quoteCurrency !== "JPY") {
+  if (item.rateSymbol) {
     try {
-      const response = await fetch("/api/rate?symbol=USDJPY", { signal: activeController.signal });
+      const response = await fetch(`/api/rate?symbol=${encodeURIComponent(item.rateSymbol)}`, { signal: activeController.signal });
       const payload = await response.json();
       if (!response.ok) throw new Error(payload?.error?.message || "レートを取得できませんでした");
       quoteToJpyRate = payload.rate;
-      rateInfo = `USDJPY ${decimal(payload.rate)}（${new Date(payload.fetchedAt).toLocaleString("ja-JP")}）`;
+      rateInfo = `${item.rateSymbol} ${decimal(payload.rate)}（${new Date(payload.fetchedAt).toLocaleString("ja-JP")}）`;
     } catch (error) {
       if (error.name === "AbortError") return;
       return showError(error.message);

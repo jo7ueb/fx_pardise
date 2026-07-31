@@ -5,7 +5,7 @@ afterEach(() => vi.restoreAllMocks());
 
 describe("rate provider", () => {
   it("rejects symbols outside the allowlist", async () => {
-    const response = await fetchRate("EURJPY", { TWELVE_DATA_API_KEY: "secret" }, new Request("https://example.com/api/rate"));
+    const response = await fetchRate("EURSEK", { TWELVE_DATA_API_KEY: "secret" }, new Request("https://example.com/api/rate"));
     expect(response.status).toBe(400);
     expect(await response.json()).toEqual({ error: { code: "INVALID_SYMBOL", message: "Unsupported rate symbol" } });
   });
