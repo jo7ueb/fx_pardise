@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1220" />
+    <title>FX Paradise - ロット計算</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero"><p class="eyebrow">FX / CFD RISK TOOL</p><h1>ロット計算</h1><p>許容損失から、取引可能な最大ロットを計算します。</p></header>
+      <div class="layout">
+        <form id="calculator-form" class="card form-card" novalidate>
+          <label>口座残高 <span class="unit">JPY</span><input id="balance" name="balance" type="number" inputmode="decimal" min="0" step="any" value="100000" required /></label>
+          <label>許容損失率 <span class="unit">%</span><input id="risk" name="risk" type="number" inputmode="decimal" min="0" max="100" step="any" value="1" required /></label>
+          <label>取引銘柄<select id="symbol" name="symbol"></select></label>
+          <div id="instrument-note" class="instrument-note"></div>
+          <label>損切り幅 <span class="unit">pips</span><input id="stop" name="stop" type="number" inputmode="decimal" min="0" step="any" value="20" required /></label>
+          <details><summary>詳細設定（契約仕様）</summary><div class="advanced-grid">
+            <label>契約サイズ<input id="contract" type="number" inputmode="decimal" min="0" step="any" required /></label>
+            <label>1 pipの価格幅<input id="pip-size" type="number" inputmode="decimal" min="0" step="any" required /></label>
+            <label>最小ロット<input id="min-lot" type="number" inputmode="decimal" min="0" step="any" required /></label>
+            <label>ロット刻み<input id="lot-step" type="number" inputmode="decimal" min="0" step="any" required /></label>
+          </div><button type="button" id="reset-preset" class="link-button">XM Standard設定に戻す</button></details>
+          <button class="primary" type="submit">計算する</button>
+          <p class="disclaimer">手数料、スプレッド、スリッページは計算に含みません。</p>
+        </form>
+        <section id="result" class="card result-card" aria-live="polite" aria-atomic="true"><p class="result-placeholder">入力して「計算する」を押してください。</p></section>
+      </div>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
