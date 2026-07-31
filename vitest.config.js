@@ -6,7 +6,7 @@ export default defineWorkersConfig({
     poolOptions: {
       workers: {
         wrangler: { configPath: "./wrangler.jsonc" },
-        miniflare: { compatibilityDate: "2026-08-01" },
+        miniflare: { compatibilityDate: "2025-01-01" },
       },
     },
   },

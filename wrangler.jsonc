@@ -2,7 +2,7 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "fx-paradise",
   "main": "src/index.js",
-  "compatibility_date": "2026-08-01",
+  "compatibility_date": "2025-01-01",
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
