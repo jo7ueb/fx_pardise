@@ -26,7 +26,7 @@ describe("lot calculator", () => {
   });
   it("floors to lot step without exceeding risk", () => {
     const result = calculateLot({ ...base, balanceJPY: 1000000, stopPips: 13, pipSize: 0.01, contractSize: 100000, quoteToJpyRate: 1 });
-    expect(result.lots).toBe(0.07);
+    expect(result.lots).toBe(0.76);
     expect(result.estimatedLossJPY).toBeLessThanOrEqual(result.riskJPY);
   });
   it("rejects invalid values", () => {
