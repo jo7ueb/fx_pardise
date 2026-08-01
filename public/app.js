@@ -56,7 +56,8 @@ form.addEventListener("submit", async (event) => {
   }
   try {
     const calculation = calculateLot({ ...values, quoteToJpyRate });
-    const warning = values.riskPercent > 5 ? '<p class="warning">許容損失率が5%を超えています。リスクを再確認してください。</p>' : "";
+    // 5%超は注意喚起のみ。計算結果は必ず表示し、計算を中断しない。
+    const warning = values.riskPercent > 5 ? '<p class="warning">許容損失率が5%を超えています。リスクを再確認してください。計算は継続しています。</p>' : "";
     const minWarning = calculation.lots === 0 ? '<p class="warning">指定リスク内では最小ロットを取引できません。</p>' : "";
     result.innerHTML = `<p class="result-kicker">最大ロット</p><p class="lot-value">${decimal(calculation.lots)}</p>${warning}${minWarning}<div class="result-grid"><div class="metric"><small>許容損失額</small><strong>${money(calculation.riskJPY)}</strong></div><div class="metric"><small>1ロット損失額</small><strong>${money(calculation.lossPerLotJPY)}</strong></div><div class="metric"><small>想定損失</small><strong>${money(calculation.estimatedLossJPY)}</strong></div><div class="metric"><small>換算レート</small><strong>${rateInfo}</strong></div></div>`;
   } catch (error) { showError(error.message); }
