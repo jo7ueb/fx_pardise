@@ -2,6 +2,8 @@
 
 Cloudflare Workers上で動作する、JPY口座向けFX・貴金属CFDロット計算ツールです。
 
+本番URLは `https://fxp.neppo.net` です。`wrangler.jsonc` でCustom Domainとして設定し、`workers.dev` は無効化しています。`neppo.net` のCloudflareゾーンが、GitHub Actionsで使用するCloudflareアカウントに存在している必要があります。
+
 ## 対応銘柄
 
 対応銘柄は、優先順の `USDJPY`、`EURUSD`、`EURJPY`、`GBPJPY` を先頭に、`AUDJPY`、`AUDNZD`、`AUDUSD`、`CADJPY`、`CHFJPY`、`EURCHF`、`EURGBP`、`GBPCHF`、`NZDJPY`、`USDCAD`、`USDCHF`、`USDMXN`、`XAUUSD`、`XAGUSD`、`XPTUSD`、`XPDUSD`です。

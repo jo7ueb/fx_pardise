@@ -3,6 +3,13 @@
   "name": "fx-paradise",
   "main": "src/index.js",
   "compatibility_date": "2025-01-01",
+  "workers_dev": false,
+  "routes": [
+    {
+      "pattern": "fxp.neppo.net",
+      "custom_domain": true
+    }
+  ],
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
